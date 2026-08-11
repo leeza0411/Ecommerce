@@ -22,11 +22,14 @@ const PORT = process.env.PORT || 5001;
 
 const __dirname = path.resolve();
 
-app.use(cors({
-  origin: process.env.CLIENT_URL,
-  credentials: true
-}));
-
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json({ limit: "10mb" })); // allows you to parse the body of the request
 app.use(cookieParser());
 
@@ -39,7 +42,11 @@ app.use("/api/analytics", analyticsRoutes);
 
 
 
+// app.listen(PORT, () => {
+// 	console.log("Server is running on http://localhost:" + PORT);
+// 	connectDB();
+// });
 app.listen(PORT, () => {
-	console.log("Server is running on http://localhost:" + PORT);
-	connectDB();
+  console.log("Server is running on http://localhost:" + PORT);
+  connectDB();
 });
